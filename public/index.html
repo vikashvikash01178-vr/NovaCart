@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaCart — Modern E-Commerce Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- ==================== TOP NAVIGATION ==================== -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="nav-left">
+        <button type="button" id="mobileNavToggle" class="icon-btn mobile-only" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <a href="#store" class="brand" id="brandLink">
+          <span class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+          </span>
+          <span>NovaCart</span>
+        </a>
+
+        <nav class="nav-links desktop-only" aria-label="Main navigation">
+          <button type="button" class="nav-tab active" data-view="store">Shop</button>
+          <button type="button" class="nav-tab hidden" id="navOrdersBtn" data-view="orders">My Orders</button>
+          <button type="button" class="nav-tab hidden" id="navAdminBtn" data-view="admin">Admin Portal</button>
+        </nav>
+      </div>
+
+      <div class="nav-search desktop-only">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input type="search" id="searchInput" placeholder="Search headphones, keyboards, SSDs..." aria-label="Search products" />
+      </div>
+
+      <div class="nav-right">
+        <button type="button" id="openCartBtn" class="cart-btn" aria-label="Open shopping cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="8" cy="21" r="1"></circle>
+            <circle cx="19" cy="21" r="1"></circle>
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+          </svg>
+          <span class="desktop-only">Cart</span>
+          <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
+
+        <div id="guestActions" class="guest-actions">
+          <button type="button" id="openAuthBtn" class="btn btn-primary btn-sm">Sign In</button>
+        </div>
+
+        <div id="userActions" class="user-actions hidden">
+          <div class="user-pill">
+            <span class="user-avatar" id="userAvatar">U</span>
+            <span class="user-name desktop-only" id="userNameText">User</span>
+            <span class="role-chip" id="userRoleChip">user</span>
+          </div>
+          <button type="button" id="logoutBtn" class="btn btn-ghost btn-sm desktop-only">Logout</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobileMenu" class="mobile-menu hidden">
+      <input type="search" id="mobileSearchInput" placeholder="Search products..." aria-label="Search products mobile" />
+      <div class="mobile-menu-links">
+        <button type="button" class="nav-tab active" data-view="store">Shop Catalog</button>
+        <button type="button" class="nav-tab hidden" id="mobileOrdersBtn" data-view="orders">My Orders</button>
+        <button type="button" class="nav-tab hidden" id="mobileAdminBtn" data-view="admin">Admin Portal</button>
+        <button type="button" class="btn btn-outline btn-sm hidden" id="mobileLogoutBtn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- ==================== VIEW 1: STOREFRONT ==================== -->
+    <section id="storeView" class="view-section">
+      <div class="container">
+        <!-- Hero Banner -->
+        <div class="hero-banner">
+          <div class="hero-copy">
+            <span class="hero-kicker">Curated Tech &amp; Workspace Gear</span>
+            <h1>Designed for modern creators and everyday performance.</h1>
+            <p>Explore premium wireless audio, mechanical keyboards, wearables, and workspace essentials with real-time stock and instant order tracking.</p>
+          </div>
+          <div class="hero-metrics">
+            <div class="hero-metric-box">
+              <strong>PostgreSQL</strong>
+              <span>Persistent Catalog &amp; Orders</span>
+            </div>
+            <div class="hero-metric-box">
+              <strong>Free Shipping</strong>
+              <span>On orders over $100</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="catalog-toolbar">
+          <div id="categoryPills" class="category-pills" role="group" aria-label="Product categories"></div>
+          <div class="sort-wrap">
+            <label for="sortSelect" class="sr-only">Sort products</label>
+            <select id="sortSelect" class="select-input">
+              <option value="">Sort: Featured</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="newest">Newest Arrivals</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="productGrid" class="product-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: MY ORDERS (TRACKING) ==================== -->
+    <section id="ordersView" class="view-section hidden">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>My Orders &amp; Tracking</h2>
+            <p class="muted">Track your order progress from confirmation to doorstep delivery.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" data-view="store">Continue Shopping</button>
+        </div>
+
+        <div id="ordersList" class="orders-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: ADMIN PORTAL ==================== -->
+    <section id="adminView" class="view-section hidden">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Admin Store Management</h2>
+            <p class="muted">Manage product inventory, pricing, and customer order fulfillment.</p>
+          </div>
+          <button type="button" id="adminAddProductBtn" class="btn btn-primary">+ Add Product</button>
+        </div>
+
+        <!-- Admin KPI Strip -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Total Revenue</span>
+            <strong class="kpi-val" id="kpiRevenue">$0.00</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Total Orders</span>
+            <strong class="kpi-val" id="kpiOrders">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Active Fulfillment</span>
+            <strong class="kpi-val" id="kpiActiveOrders">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Catalog Products</span>
+            <strong class="kpi-val" id="kpiProducts">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Low Stock (&le;5)</span>
+            <strong class="kpi-val text-rose" id="kpiLowStock">0</strong>
+          </div>
+        </div>
+
+        <!-- Admin Sub-Tabs -->
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab active" data-admin-tab="products">Product Management</button>
+          <button type="button" class="admin-tab" data-admin-tab="orders">Order Management</button>
+        </div>
+
+        <div id="adminProductsPanel" class="admin-panel"></div>
+        <div id="adminOrdersPanel" class="admin-panel hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== SLIDE-OVER CART DRAWER ==================== -->
+  <aside id="cartDrawer" class="drawer hidden" aria-label="Shopping cart" role="dialog" aria-modal="true">
+    <div class="drawer-backdrop" id="cartBackdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h2>Your Cart</h2>
+        <button type="button" id="closeCartBtn" class="icon-btn" aria-label="Close cart">&times;</button>
+      </div>
+      <div id="cartItemsContainer" class="drawer-body"></div>
+      <div class="drawer-footer">
+        <div class="shipping-bar" id="freeShippingNote">Add $100.00 more for free shipping.</div>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <strong id="cartSubtotal">$0.00</strong>
+        </div>
+        <div class="summary-row">
+          <span>Estimated Shipping</span>
+          <span id="cartShipping">$0.00</span>
+        </div>
+        <div class="summary-row summary-total">
+          <span>Total</span>
+          <strong id="cartTotal">$0.00</strong>
+        </div>
+        <button type="button" id="checkoutBtn" class="btn btn-primary btn-full">Proceed to Checkout</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== AUTH MODAL ==================== -->
+  <div id="authModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-backdrop" data-close-modal="authModal"></div>
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h2 id="authModalTitle">Welcome to NovaCart</h2>
+        <button type="button" class="icon-btn" data-close-modal="authModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" id="tabLogin" class="auth-tab active" role="tab" aria-selected="true">Sign In</button>
+          <button type="button" id="tabRegister" class="auth-tab" role="tab" aria-selected="false">Create Account</button>
+        </div>
+
+        <div id="authError" class="alert alert-error hidden"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter password" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+        </form>
+
+        <form id="registerForm" class="hidden" novalidate>
+          <div class="form-group">
+            <label for="regName">Full Name</label>
+            <input type="text" id="regName" placeholder="Jane Doe" required />
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Email Address</label>
+            <input type="email" id="regEmail" placeholder="jane@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Password</label>
+            <input type="password" id="regPassword" placeholder="Minimum 6 characters" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CHECKOUT MODAL ==================== -->
+  <div id="checkoutModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="modal-backdrop" data-close-modal="checkoutModal"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="checkoutModalTitle">Checkout &amp; Shipping</h2>
+        <button type="button" class="icon-btn" data-close-modal="checkoutModal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="checkoutForm" class="modal-body" novalidate>
+        <div id="checkoutError" class="alert alert-error hidden"></div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="shipName">Full Name</label>
+            <input type="text" id="shipName" required />
+          </div>
+          <div class="form-group">
+            <label for="shipPhone">Phone Number</label>
+            <input type="tel" id="shipPhone" placeholder="9876543210" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="shipStreet">Street Address</label>
+          <input type="text" id="shipStreet" placeholder="123 MG Road, Apt 4B" required />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="shipCity">City</label>
+            <input type="text" id="shipCity" placeholder="Coimbatore" required />
+          </div>
+          <div class="form-group">
+            <label for="shipPostal">Postal Code</label>
+            <input type="text" id="shipPostal" placeholder="641001" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="paymentMethod">Payment Method</label>
+          <select id="paymentMethod">
+            <option value="card">Credit / Debit Card</option>
+            <option value="upi">UPI Instant Pay</option>
+            <option value="cod">Cash on Delivery</option>
+          </select>
+        </div>
+        <div class="checkout-summary-box">
+          <div class="summary-row"><span>Items Subtotal</span><span id="coSubtotal">$0.00</span></div>
+          <div class="summary-row"><span>Shipping</span><span id="coShipping">$0.00</span></div>
+          <div class="summary-row summary-total"><span>Order Total</span><strong id="coTotal">$0.00</strong></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="checkoutModal">Back</button>
+          <button type="submit" class="btn btn-primary" id="placeOrderBtn">Place Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== PRODUCT DETAIL MODAL ==================== -->
+  <div id="productModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <div class="modal-backdrop" data-close-modal="productModal"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="pmTitle">Product Details</h2>
+        <button type="button" class="icon-btn" data-close-modal="productModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="pmBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN PRODUCT EDITOR MODAL ==================== -->
+  <div id="adminProductModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="apmTitle">
+    <div class="modal-backdrop" data-close-modal="adminProductModal"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="apmTitle">Add Product</h2>
+        <button type="button" class="icon-btn" data-close-modal="adminProductModal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="adminProductForm" class="modal-body" novalidate>
+        <input type="hidden" id="apId" />
+        <div id="apError" class="alert alert-error hidden"></div>
+        <div class="form-group">
+          <label for="apName">Product Name</label>
+          <input type="text" id="apName" required />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="apCategory">Category</label>
+            <input type="text" id="apCategory" placeholder="Audio, Workspace, Accessories..." required />
+          </div>
+          <div class="form-group">
+            <label for="apBadge">Badge (optional)</label>
+            <input type="text" id="apBadge" placeholder="Best Seller, New..." />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="apPrice">Price ($)</label>
+            <input type="number" id="apPrice" step="0.01" min="0.01" required />
+          </div>
+          <div class="form-group">
+            <label for="apStock">Stock Quantity</label>
+            <input type="number" id="apStock" min="0" step="1" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="apImage">Image URL (optional)</label>
+          <input type="text" id="apImage" placeholder="/images/products/default.svg" />
+        </div>
+        <div class="form-group">
+          <label for="apDesc">Description</label>
+          <textarea id="apDesc" rows="3"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="adminProductModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "ecommerce-app",
+  "version": "1.0.0",
+  "description": "NovaCart — Full-stack E-Commerce Web Application with PostgreSQL integration, role-based access control (Admin/User), cart, checkout, product management, and order tracking.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/api.test.js"
+  },
+  "keywords": [
+    "ecommerce",
+    "postgresql",
+    "express",
+    "rbac",
+    "fullstack"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@electric-sql/pglite": "^0.3.15",
+    "express": "^5.2.1",
+    "pg": "^8.16.3"
+  }
+}
